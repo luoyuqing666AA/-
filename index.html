@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坦克大战</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <div class="sidebar left">
+            <div class="panel">
+                <h2>玩家信息</h2>
+                <div class="lives-display">
+                    <span>生命：</span>
+                    <div id="playerLives" class="lives"></div>
+                </div>
+                <div class="score-display">
+                    <span>得分：</span>
+                    <span id="score">0</span>
+                </div>
+            </div>
+            <div class="panel">
+                <h2>操作说明</h2>
+                <div class="controls">
+                    <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 移动</p>
+                    <p><kbd>空格</kbd> 射击</p>
+                    <p><kbd>P</kbd> 暂停</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            <div id="startScreen" class="overlay">
+                <div class="overlay-content">
+                    <h1>坦克大战</h1>
+                    <p class="subtitle">经典复刻版</p>
+                    <button id="startBtn" class="btn btn-primary">开始游戏</button>
+                </div>
+            </div>
+            <div id="gameOverScreen" class="overlay hidden">
+                <div class="overlay-content">
+                    <h1 id="gameOverTitle">游戏结束</h1>
+                    <p class="final-score">最终得分：<span id="finalScore">0</span></p>
+                    <p class="final-level">到达关卡：<span id="finalLevel">1</span></p>
+                    <button id="restartBtn" class="btn btn-primary">重新开始</button>
+                </div>
+            </div>
+            <div id="pauseScreen" class="overlay hidden">
+                <div class="overlay-content">
+                    <h1>游戏暂停</h1>
+                    <p>按 P 键继续</p>
+                </div>
+            </div>
+            <div id="levelScreen" class="overlay hidden">
+                <div class="overlay-content">
+                    <h1>第 <span id="levelNum">1</span> 关</h1>
+                    <p>准备战斗！</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar right">
+            <div class="panel">
+                <h2>游戏状态</h2>
+                <div class="level-display">
+                    <span>关卡：</span>
+                    <span id="level">1</span>
+                </div>
+                <div class="enemies-display">
+                    <span>剩余敌人：</span>
+                    <span id="enemiesLeft">0</span>
+                </div>
+            </div>
+            <div class="panel">
+                <h2>图例</h2>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color player-color"></div>
+                        <span>玩家</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color enemy-color"></div>
+                        <span>敌人</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color brick-color"></div>
+                        <span>砖墙</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color steel-color"></div>
+                        <span>钢墙</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color water-color"></div>
+                        <span>水域</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color grass-color"></div>
+                        <span>草地</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
